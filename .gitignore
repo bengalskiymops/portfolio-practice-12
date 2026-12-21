@@ -1,0 +1,17 @@
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+
+# Временные и служебные файлы
+*.log
+*.tmp
+*.bak
+*.swp
+dist/
+coverage/
+
+# Зависимости (если вдруг появится Node/инструменты)
+node_modules/
