@@ -23,7 +23,7 @@
 
 - Репозиторий: `https://github.com/bengalskiymops/portfolio-practice-12`
 - Сайт (GitHub Pages): `https://bengalskiymops.github.io/portfolio-practice-12/`
-- Макет Figma: `https://www.figma.com/design/...`
+- Макет Figma: `https://www.figma.com/design/bM5nCaXRPO1o1bNgC3E4A9/Lab12-%E2%80%94-Portfolio-%D0%93%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9?node-id=0-1&t=TDx7Dc3CQLpYoZV3-1`
 
 ## Локальный запуск
 
