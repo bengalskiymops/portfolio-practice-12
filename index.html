@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Индивидуальный сайт-портфолио: проекты, таблица работ и форма обратной связи.">
+  <meta property="og:title" content="Портфолио — Практика №12">
+  <meta property="og:description" content="Интерактивный веб-проект с фильтрацией, динамическими карточками и валидацией формы.">
+  <title>Портфолио — Практика №12</title>
+  <link rel="icon" href="assets/images/avatar.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">МоёПортфолио</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">Обо мне</a></li>
+          <li><a class="nav__link" href="#projects">Проекты</a></li>
+          <li><a class="nav__link" href="#table-section">Таблица</a></li>
+          <li><a class="nav__link" href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn--ghost" id="theme-toggle" type="button">Светлая тема</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section" id="about">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">Индивидуальный проект</span>
+          <h1 class="hero__title">Гальский Егор — веб-разработчик</h1>
+          <p class="hero__text">Группа: БПИ-24-РП-2 · Город: Москва · Увлечения: вёрстка, музыка, видеоигры.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">Смотреть проекты</a>
+            <a class="btn btn--ghost" href="#contact">Обсудить задачу</a>
+          </div>
+        </div>
+        <div class="avatar-frame">
+          <img class="avatar" src="assets/images/photo.webp" alt="Портрет автора сайта" width="320" height="320">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Проекты</h2>
+          <p class="status-msg" id="status-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filter-buttons">
+            <button class="btn btn--chip is-active" type="button" data-category="all">Все</button>
+            <button class="btn btn--chip" type="button" data-category="web">Веб</button>
+            <button class="btn btn--chip" type="button" data-category="ui">UI</button>
+          </div>
+          <label class="visually-hidden" for="search-input">Поиск по проектам</label>
+          <input class="input search-input" id="search-input" type="search" placeholder="Поиск по названию">
+        </div>
+
+        <div class="cards-grid" id="projects-grid">
+          <article class="card" data-category="web" data-title="лендинг цветочного магазина">
+            <img class="card__img" src="assets/images/photo_1.webp" alt="Скриншот лендинга цветочного магазина" loading="lazy" width="400" height="220">
+            <div class="card__body">
+              <span class="badge">Веб</span>
+              <h3 class="card__title">Лендинг цветочного магазина</h3>
+              <p class="card__desc">Адаптивная страница с меню, картой и формой бронирования.</p>
+              <button class="btn btn--danger card__delete" type="button">Удалить</button>
+            </div>
+          </article>
+
+          <article class="card" data-category="ui" data-title="каталог галереи">
+            <img class="card__img" src="assets/images/photo_2.webp" alt="Скриншот галереи" loading="lazy" width="400" height="220">
+            <div class="card__body">
+              <span class="badge">UI</span>
+              <h3 class="card__title">Каталог галереи</h3>
+              <p class="card__desc">Макет карточек товаров, фильтров и корзины в Figma.</p>
+              <button class="btn btn--danger card__delete" type="button">Удалить</button>
+            </div>
+          </article>
+        </div>
+
+        <form class="box form" id="add-project-form">
+          <h3>Добавить проект</h3>
+          <div class="form-grid">
+            <div class="form__row">
+              <label for="proj-title">Название</label>
+              <input class="input" id="proj-title" name="title" type="text" required placeholder="Например, Блог о кино">
+            </div>
+            <div class="form__row">
+              <label for="proj-category">Категория</label>
+              <select class="input" id="proj-category" name="category">
+                <option value="web">Веб</option>
+                <option value="ui">UI</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__row">
+            <label for="proj-desc">Описание</label>
+            <textarea class="input" id="proj-desc" name="desc" rows="2" required placeholder="Кратко опиши проект"></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Добавить карточку</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="table-section">
+      <div class="container">
+        <h2>Таблица работ</h2>
+        <div class="table-wrap">
+          <table class="table" id="works-table">
+            <thead>
+              <tr>
+                <th colspan="6">Сводка по учебным и личным работам</th>
+              </tr>
+              <tr>
+                <th>Направление</th>
+                <th>Проект</th>
+                <th>Роль</th>
+                <th>Часов</th>
+                <th>Статус</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-project="лендинг кофейни">
+                <td rowspan="2">Веб</td>
+                <td>Лендинг кофейни</td>
+                <td>Вёрстка</td>
+                <td>12</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr>
+                <td>Портфолио v1</td>
+                <td>Фронтенд</td>
+                <td>10</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr data-project="каталог техники">
+                <td rowspan="2">UI</td>
+                <td>Каталог техники</td>
+                <td>Дизайн</td>
+                <td>8</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr>
+                <td>Мобильный экран</td>
+                <td>Прототип</td>
+                <td>6</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr>
+                <td>JS</td>
+                <td>Таймер задач</td>
+                <td>Логика</td>
+                <td>5</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr>
+                <td>JS</td>
+                <td>Список заметок</td>
+                <td>DOM</td>
+                <td>7</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr>
+                <td>HTML</td>
+                <td>Форма заказа</td>
+                <td>Валидация</td>
+                <td>4</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+              <tr>
+                <td>CSS</td>
+                <td>Сетка галереи</td>
+                <td>Адаптив</td>
+                <td>9</td>
+                <td><span class="status-pill is-active">Активно</span></td>
+                <td><button class="btn btn--small toggle-row-btn" type="button">Переключить</button></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Итого часов</td>
+                <td colspan="3">65</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2>Связаться со мной</h2>
+        <form class="box form" id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form__row">
+              <label for="user-name">Имя</label>
+              <input class="input" id="user-name" name="name" type="text" required placeholder="Ваше имя">
+            </div>
+            <div class="form__row">
+              <label for="user-email">Email</label>
+              <input class="input" id="user-email" name="email" type="email" required placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form__row">
+              <label for="budget">Бюджет (тыс. ₽)</label>
+              <input class="input" id="budget" name="budget" type="number" min="1" max="500" value="30" required>
+            </div>
+            <div class="form__row">
+              <label for="topic">Тема</label>
+              <select class="input" id="topic" name="topic">
+                <option value="site">Сайт</option>
+                <option value="audit">Правка вёрстки</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__row">
+            <label for="message">Сообщение</label>
+            <textarea class="input" id="message" name="message" rows="3" required placeholder="Опишите задачу"></textarea>
+          </div>
+          <fieldset class="form__row form__fieldset">
+            <legend>Способ связи</legend>
+            <label class="inline-check"><input type="radio" name="channel" value="email" checked> Email</label>
+            <label class="inline-check"><input type="radio" name="channel" value="tg"> Мессенджер</label>
+          </fieldset>
+          <div class="form__row">
+            <label class="inline-check"><input id="agree" type="checkbox" required> Согласен на обработку данных</label>
+          </div>
+          <button class="btn btn--primary" id="submit-btn" type="submit" disabled>Отправить</button>
+          <p class="form-feedback" id="form-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Практика №12 · Учебный проект</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="hover-tooltip" hidden></div>
+</body>
+</html>
